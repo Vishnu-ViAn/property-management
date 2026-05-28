@@ -31,7 +31,7 @@ router.post("/", async (req, res) => {
     const parsed = createPropertySchema.safeParse(req.body);
 
     if (!parsed.success) {
-      const message = parsed.error.errors.map((e) => e.message).join(", ");
+      const message = parsed.error.issues.map((e) => e.message).join(", ");
       return res.status(400).json({ error: message });
     }
 
